@@ -51,3 +51,7 @@ Five regression tests passed. Independent validation reproduced 1,460 rebased va
 ## Follow-up: HadCRUT5 ensemble and infilling sensitivity
 
 [HadCRUT5 5.2.0.0 ensemble trend audit](hadcrut5-ensemble-trend-audit/README.md) checks 47,200 member-window slopes across the two official annual ensembles. The 1996–2025 window ranked first for 200/200 analysis and 182/200 non-infilled members. Six tests passed; the Mac replay matched every result table and chart byte for byte, with roundoff-only differences in two numerical audit maxima. These are descriptive ensemble results, not full uncertainty intervals or independent experimental replicates. Met Office data retain their source OGL v3 attribution.
+
+## Follow-up: calendar-month decomposition
+
+[Calendar-month coverage and seasonal trend audit](calendar-month-decomposition/README.md) independently reproduces 438 annual reconstructions, 171 fixed slopes, and 1,314 historical ranks from the pinned NASA monthly snapshots. Omitting December changed historical ranks by up to 12 positions; equal-month and official annual trends remain close for the fixed periods. Six tests and an exact Mac result replay passed. Matched complete historical years only; no incomplete-2026 annual inference, causal attribution, or agency endorsement.

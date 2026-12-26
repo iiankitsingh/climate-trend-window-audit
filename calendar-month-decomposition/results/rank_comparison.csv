@@ -1,0 +1,7 @@
+series,comparison,equal_first_year,comparison_first_year,equal_top10_not_comparison,comparison_top10_not_equal,max_abs_rank_change,median_abs_rank_change
+global,jan_nov,2024,2024,0,1,8,1.0
+global,published_jd,2024,2024,0,1,7,0.0
+north,jan_nov,2024,2024,0,0,12,1.0
+north,published_jd,2024,2024,0,0,3,0.0
+south,jan_nov,2024,2024,0,0,7,1.0
+south,published_jd,2024,2024,0,0,7,0.0

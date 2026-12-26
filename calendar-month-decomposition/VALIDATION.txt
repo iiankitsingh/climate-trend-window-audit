@@ -1,0 +1,1 @@
+CPython 3.12.16; 6 tests passed; 438 annual reconstructions; 1314 ranks; 6 rank comparisons; 108 monthly, 36 seasonal, 27 annual slope validation; max slope discrepancy 5.55e-17 C/decade; results replay byte-identical. Original parent source SHA256 manifest all 11 passed.
