@@ -1,8 +1,33 @@
 import unittest
+import shutil
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import audit
 import numpy as np
 from fractions import Fraction as F
-from study import ols, sen, SCALE
+from study import ols, sen, SCALE, load
 class Tests(unittest.TestCase):
+    def test_exact_pinned_source_selection(self):
+        root=Path(__file__).resolve().parent/'data'
+        expected=list(load(root))
+        self.assertEqual([(v,x.shape) for v,x in expected],[('analysis',(200,146)),('noninfilled',(200,146))])
+        with TemporaryDirectory() as tmp:
+            data=Path(tmp)/'data';shutil.copytree(root,data)
+            files=sorted(data.glob('*ensemble*.csv'))
+            # An ordinary second copy from a download must not become a third ensemble.
+            shutil.copy2(files[0],data/(files[0].stem+' (copy).csv'))
+            observed=list(load(data))
+            self.assertEqual([v for v,_ in observed],[v for v,_ in expected])
+            for (_,a),(_,b) in zip(expected,observed):np.testing.assert_array_equal(a,b)
+            self.assertEqual([v for v,_ in audit.source_files(data)],['analysis','noninfilled'])
+            # The absent second variant must fail before the first is yielded.
+            files[1].unlink()
+            with self.assertRaises(FileNotFoundError):next(load(data))
+            with self.assertRaises(FileNotFoundError):audit.source_files(data)
+            shutil.copy2(root/files[1].name,files[1])
+            files[1].write_bytes(files[1].read_bytes()+b'\n')
+            with self.assertRaisesRegex(ValueError,'SHA-256 differs'):next(load(data))
+            with self.assertRaisesRegex(ValueError,'SHA-256 differs'):audit.source_files(data)
     def test_linear(self):
         x=np.arange(5); y=(2*x+1)*SCALE
         self.assertEqual(ols(x,y),20); self.assertEqual(sen(x,y),20)

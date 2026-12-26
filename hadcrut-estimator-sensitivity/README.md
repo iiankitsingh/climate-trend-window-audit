@@ -34,6 +34,8 @@ python study.py
 python audit.py
 sha256sum -c replay.sha256
 ```
+The study and independent audit explicitly read only the two named 5.2.0.0 ensemble files and check their pinned SHA-256 digests before starting. An unrelated or duplicate download in the same data folder does not become another ensemble; a missing or different required file fails explicitly. This source-selection correction leaves original inputs, protocol and numerical outputs unchanged.
+
 Optional: `python audit.py ../hadcrut5-ensemble-trend-audit/results/member_slopes.csv` reproduces the prior OLS comparison if prior output is available; the fresh study and other audit checks do not depend on it. All exact slopes are included as Fraction strings in `member_slopes.csv`. `recent_ranks.csv` gives member-level rank, tie count and maximum-window starts; `leave_one_out.csv` contains min/max deletion slopes and maximum perturbations by member and period.
 
 ## Scope and limitations

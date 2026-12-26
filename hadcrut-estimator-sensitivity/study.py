@@ -2,17 +2,29 @@ from collections import Counter
 from decimal import Decimal
 from fractions import Fraction as F
 from pathlib import Path
-import csv, hashlib, json, math
+import csv, hashlib, io, json, math
 import numpy as np
 
 SCALE=10**12
 START=1880; END=2025
 WINDOWS=[(s,s+29) for s in range(1880,1997)] + [(1970,2025)]
 RECENT=(1996,2025); LONG=(1970,2025)
-def load():
-    for p in sorted(Path('data').glob('*ensemble*.csv')):
-        variant='noninfilled' if 'noninfilled' in p.name else 'analysis'
-        rows=[r for r in csv.DictReader(p.open()) if START<=int(r['Time'])<=END]
+SOURCES=(
+    ('analysis','HadCRUT.5.2.0.0.analysis.ensemble_series.global.annual.csv','ba35e8f16580a1b88f830c54df4c4976474af004e20802f56225f3b3cabd23e4'),
+    ('noninfilled','HadCRUT.5.2.0.0.noninfilled.ensemble_series.global.annual.csv','c3cf4728deec6bf95569c4a781496534ea4c0ec935df9cd67674f3f8f0512810'),
+)
+def load(data_dir=Path('data')):
+    # Select exactly the two frozen sources, not every similarly named download.
+    # Validate both byte snapshots before yielding the first variant.
+    inputs=[]
+    for variant,name,digest in SOURCES:
+        path=Path(data_dir)/name
+        data=path.read_bytes()
+        if hashlib.sha256(data).hexdigest()!=digest:
+            raise ValueError(f'Frozen source SHA-256 differs: {path}')
+        inputs.append((variant,data))
+    for variant,data in inputs:
+        rows=[r for r in csv.DictReader(io.StringIO(data.decode('utf-8'),newline='')) if START<=int(r['Time'])<=END]
         assert [int(r['Time']) for r in rows]==list(range(START,END+1))
         cols=[f'Realization {i}' for i in range(1,201)]
         values=[]

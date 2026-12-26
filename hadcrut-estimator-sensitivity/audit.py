@@ -1,20 +1,35 @@
 """Independent float and rank checks, no implementation import."""
 from pathlib import Path
 from fractions import Fraction as F
-import csv, math, sys
+import csv, hashlib, io, math, sys
 import numpy as np
 from scipy.stats import theilslopes
 
+def source_files(data_dir=Path('data')):
+    # Independently enumerate exact version-pinned references.
+    sources=(
+        ('analysis','HadCRUT.5.2.0.0.analysis.ensemble_series.global.annual.csv','ba35e8f16580a1b88f830c54df4c4976474af004e20802f56225f3b3cabd23e4'),
+        ('noninfilled','HadCRUT.5.2.0.0.noninfilled.ensemble_series.global.annual.csv','c3cf4728deec6bf95569c4a781496534ea4c0ec935df9cd67674f3f8f0512810'),
+    )
+    snapshots=[]
+    for variant,name,digest in sources:
+        path=Path(data_dir)/name
+        data=path.read_bytes()
+        if hashlib.sha256(data).hexdigest()!=digest:
+            raise ValueError(f'Frozen audit source SHA-256 differs: {path}')
+        snapshots.append((variant,data))
+    return snapshots
+
 def main():
+    snapshots=source_files()
     records=list(csv.DictReader(open("member_slopes.csv")))
     lookup={(r['variant'],int(r['member']),int(r['start']),int(r['end']),r['estimator']):F(r['exact_slope']) for r in records}
     assert len(lookup)==94400
     ranks=list(csv.DictReader(open("recent_ranks.csv")))
     count=0; loo=0
     def cmp(a,b): assert math.isclose(float(a),float(b),rel_tol=0,abs_tol=1e-10),(a,b)
-    for p in sorted(Path('data').glob('*ensemble*.csv')):
-        var='noninfilled' if 'noninfilled' in p.name else 'analysis'
-        source={int(r['Time']):r for r in csv.DictReader(p.open())}
+    for var,data in snapshots:
+        source={int(r['Time']):r for r in csv.DictReader(io.StringIO(data.decode('utf-8'),newline=''))}
         for member in range(1,201):
             for year,end in [(i,i+29) for i in range(1880,1997,10)]+[(1996,2025),(1970,2025)]:
                 if member%10 and (year,end) not in ((1996,2025),(1970,2025)): continue
