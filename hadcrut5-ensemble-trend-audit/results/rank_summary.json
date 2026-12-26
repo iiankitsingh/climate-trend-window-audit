@@ -1,0 +1,42 @@
+[
+  {
+    "central_max_start": 1996,
+    "central_recent_gap": "0.0088717367",
+    "central_recent_rank": 1,
+    "max_gap": "0.0127547848",
+    "median_gap": "0.0084935704",
+    "min_gap": "0.0011877475",
+    "realizations": 200,
+    "recent_rank1": 200,
+    "recent_rank1_tied": 0,
+    "recent_rank_histogram": {
+      "1": 200
+    },
+    "variant": "analysis",
+    "windows": 117,
+    "winner_start_histogram": {
+      "1996": 200
+    }
+  },
+  {
+    "central_max_start": 1996,
+    "central_recent_gap": "0.0078959727",
+    "central_recent_rank": 1,
+    "max_gap": "0.0097402508",
+    "median_gap": "0.0080248457",
+    "min_gap": "-0.0054507425",
+    "realizations": 200,
+    "recent_rank1": 182,
+    "recent_rank1_tied": 0,
+    "recent_rank_histogram": {
+      "1": 182,
+      "2": 18
+    },
+    "variant": "noninfilled",
+    "windows": 117,
+    "winner_start_histogram": {
+      "1974": 18,
+      "1996": 182
+    }
+  }
+]

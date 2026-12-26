@@ -47,3 +47,7 @@ python figure.py fresh-results fresh-results/climate-trends.svg
 ```
 
 Five regression tests passed. Independent validation reproduced 1,460 rebased values, 96 exact rational slope and independent matrix-HAC interval calculations, 702 rolling-window exact slopes and 351 differences. A second full computation reproduced results byte for byte. This is a transparent descriptive data-science research artifact based on publicly available historical climate records, not a new peer-reviewed climate paper. Prepared with automated development assistance.
+
+## Follow-up: HadCRUT5 ensemble and infilling sensitivity
+
+[HadCRUT5 5.2.0.0 ensemble trend audit](hadcrut5-ensemble-trend-audit/README.md) checks 47,200 member-window slopes across the two official annual ensembles. The 1996–2025 window ranked first for 200/200 analysis and 182/200 non-infilled members. Six tests passed; the Mac replay matched every result table and chart byte for byte, with roundoff-only differences in two numerical audit maxima. These are descriptive ensemble results, not full uncertainty intervals or independent experimental replicates. Met Office data retain their source OGL v3 attribution.

@@ -1,0 +1,10 @@
+{
+  "max_abs_slope_delta": 1.942890293094024e-16,
+  "max_abs_summary_delta": 7.65e-08,
+  "mean_checks": 292,
+  "ols_checks": 47200,
+  "summaries_available": [
+    "analysis",
+    "noninfilled"
+  ]
+}
