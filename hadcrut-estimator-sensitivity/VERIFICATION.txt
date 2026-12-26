@@ -1,0 +1,5 @@
+7 tests passed.
+Independent checks PASS: 2560 SciPy/NumPy slopes, 6880 leave-year-out slopes; 800 exact rank cross-checks; 47200 prior OLS slopes.
+member_slopes.csv: OK
+recent_ranks.csv: OK
+leave_one_out.csv: OK

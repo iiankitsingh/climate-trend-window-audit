@@ -55,3 +55,7 @@ Five regression tests passed. Independent validation reproduced 1,460 rebased va
 ## Follow-up: calendar-month decomposition
 
 [Calendar-month coverage and seasonal trend audit](calendar-month-decomposition/README.md) independently reproduces 438 annual reconstructions, 171 fixed slopes, and 1,314 historical ranks from the pinned NASA monthly snapshots. Omitting December changed historical ranks by up to 12 positions; equal-month and official annual trends remain close for the fixed periods. Six tests and an exact Mac result replay passed. Matched complete historical years only; no incomplete-2026 annual inference, causal attribution, or agency endorsement.
+
+## Follow-up: HadCRUT5 slope-estimator sensitivity
+
+[HadCRUT5 OLS versus Theil–Sen](hadcrut-estimator-sensitivity/README.md) verifies 94,400 estimator/window/member slopes and 68,800 deletion calculations. Recent window ranks first in 195/200 infilled and 191/200 non-infilled members with Theil–Sen, vs 200/200 and 182/200 with OLS. Seven tests, independent numerical audits and exact Mac replay passed. Distinct estimands, descriptive ensemble sensitivity, not independent-trial probability or climate attribution.
