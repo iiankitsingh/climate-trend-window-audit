@@ -1,0 +1,74 @@
+{
+  "global": {
+    "windows": 117,
+    "same_sign": 115,
+    "both_positive": 89,
+    "mean_absolute_slope_difference": 0.008184898700360328,
+    "max_absolute_slope_difference": 0.0301103848720801,
+    "slope_correlation": 0.9955896994166893,
+    "nasa_range": [
+      -0.05971078976640711,
+      0.25027808676307006
+    ],
+    "noaa_range": [
+      -0.04900499888765293,
+      0.24567269632925476
+    ],
+    "latest_slopes": [
+      0.25027808676307006,
+      0.24567269632925476
+    ],
+    "latest_ordinal_leq": [
+      117,
+      117
+    ]
+  },
+  "north": {
+    "windows": 117,
+    "same_sign": 112,
+    "both_positive": 82,
+    "mean_absolute_slope_difference": 0.00798642510671877,
+    "max_absolute_slope_difference": 0.0291616529477197,
+    "slope_correlation": 0.9972622304854901,
+    "nasa_range": [
+      -0.06469410456062293,
+      0.3460734149054505
+    ],
+    "noaa_range": [
+      -0.0676743870967742,
+      0.3512733592880979
+    ],
+    "latest_slopes": [
+      0.3460734149054505,
+      0.3512733592880979
+    ],
+    "latest_ordinal_leq": [
+      117,
+      117
+    ]
+  },
+  "south": {
+    "windows": 117,
+    "same_sign": 115,
+    "both_positive": 88,
+    "mean_absolute_slope_difference": 0.012200302691499573,
+    "max_absolute_slope_difference": 0.038343492769744164,
+    "slope_correlation": 0.9891299492728944,
+    "nasa_range": [
+      -0.09506117908787542,
+      0.17995550611790878
+    ],
+    "noaa_range": [
+      -0.0575296551724138,
+      0.16592033370411569
+    ],
+    "latest_slopes": [
+      0.15337041156840933,
+      0.14007626251390434
+    ],
+    "latest_ordinal_leq": [
+      108,
+      108
+    ]
+  }
+}

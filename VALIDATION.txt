@@ -1,0 +1,14 @@
+test_linear_slope_and_hac (test_study.Tests.test_linear_slope_and_hac) ... ok
+test_offset_invariance (test_study.Tests.test_offset_invariance) ... ok
+test_output_rows (test_study.Tests.test_output_rows) ... ok
+test_positive_and_negative_window (test_study.Tests.test_positive_and_negative_window) ... ok
+test_source_cohort (test_study.Tests.test_source_cohort) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.079s
+
+OK
+Independent checks: 1460 rebased values; 96 exact slope and matrix HAC intervals; 702 rolling-window exact slopes and 351 differences.
+Python 3.12.16
+NumPy 2.3.5
+Fresh full numerical results replay byte-identical; SVG XML parsed.
