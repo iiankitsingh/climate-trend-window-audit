@@ -1,0 +1,4 @@
+Parent e1be9cc69396a8776310f463cb2c61809fda9f11; standard library only.
+Verified 480 slopes, 8,400 leave-one-out estimates, 96 contrasts, 10 summaries against independent reconstruction.
+Six regression controls passed. Two complete generated result directories matched byte-for-byte.
+Parent SOURCES.sha256 and FROZEN.sha256 verified; no changes to original raw data or original analysis.

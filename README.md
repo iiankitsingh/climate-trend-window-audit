@@ -4,6 +4,8 @@
 
 ## Main results
 
+- [Estimator and single-year sensitivity extension](estimator-robustness/README.md): 240 matched recent windows, 480 slopes and 8,400 single-year deletion tests.
+
 1. Both products identify **1996–2025 as the steepest warming trend among the 117 overlapping 30-year windows between 1880 and 2025**. NASA GISTEMP estimates +0.250 °C/decade and NOAA GlobalTemp +0.246 °C/decade for that window. Across all 117 windows their slope estimates correlate at 0.996, agree in sign in 115 windows, and differ by just 0.008 °C/decade on average in absolute terms. The NASA 30-year slopes range from −0.060 to +0.250 °C/decade, and the NOAA range is −0.049 to +0.246. Short historical periods can therefore look quite different despite agreement about the overall recent signal. These overlapping windows are **not** 117 independent tests.
 2. In NOAA's 1970–2025 data, the land-only trend (+0.325 °C/decade) is about 2.39 times the ocean-only trend (+0.136). The Arctic band 60–90°N (+0.557) warms about 2.87 times as fast as the global land–ocean series (+0.194). For 1996–2025 the corresponding Arctic/global ratio is 3.22. These descriptive ratios are specific to the named product, band and period; they do not establish a causal mechanism or a future rate.
 3. Northern and southern hemisphere trends differ: over 1970–2025 NASA reports +0.283 vs +0.122 °C/decade; NOAA reports +0.278 vs +0.111. The NOAA 60–90°S band trend is much smaller, and its approximate HAC interval includes zero in both selected periods. Regional variation does not contradict the global result.
