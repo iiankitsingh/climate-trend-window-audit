@@ -59,3 +59,7 @@ Five regression tests passed. Independent validation reproduced 1,460 rebased va
 ## Follow-up: HadCRUT5 slope-estimator sensitivity
 
 [HadCRUT5 OLS versus Theil–Sen](hadcrut-estimator-sensitivity/README.md) verifies 94,400 estimator/window/member slopes and 68,800 deletion calculations. Recent window ranks first in 195/200 infilled and 191/200 non-infilled members with Theil–Sen, vs 200/200 and 182/200 with OLS. Seven tests, independent numerical audits and exact Mac replay passed. Distinct estimands, descriptive ensemble sensitivity, not independent-trial probability or climate attribution.
+
+## Follow-up: historical window-length rankings and overlap
+
+[Historical window ranking and overlap audit](historical-window-ranking/README.md) compares 3,210 exact OLS slopes across five full historical window-length grids and six paired global/hemispheric annual series, contrasting all earlier windows with earlier windows disjoint from the latest. Both products rank the latest global trend first at all five lengths; Southern Hemisphere 40/50-year ranks are sensitive to comparator restriction. Exact pairwise-product oracle, prior 30-year archive agreement, five controls and byte-identical replay verified. These are descriptive ranks and overlap counts, not independent tests, inference or forecast.
