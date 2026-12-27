@@ -78,3 +78,16 @@ Independent Apple silicon check (27 December 2026): all 13 new and five original
 ## Follow-up: historical window-length rankings and overlap
 
 [Historical window ranking and overlap audit](historical-window-ranking/README.md) compares 3,210 exact OLS slopes across five full historical window-length grids and six paired global/hemispheric annual series, contrasting all earlier windows with earlier windows disjoint from the latest. Both products rank the latest global trend first at all five lengths; Southern Hemisphere 40/50-year ranks are sensitive to comparator restriction. Exact pairwise-product oracle, prior 30-year archive agreement, five controls and byte-identical replay verified. These are descriptive ranks and overlap counts, not independent tests, inference or forecast.
+
+## One-command reproducibility check
+
+Run the original analysis and all five follow-up studies in one offline replay, using Python 3.12 and the existing pinned numerical dependencies:
+
+```sh
+python -m pip install -r hadcrut-estimator-sensitivity/requirements.txt
+python verify_research.py
+```
+
+After the dependencies are installed, the checker needs no network. It uses new temporary output directories, isolates the fixed-name estimator outputs, verifies source checksums, runs each study's unit tests and independent audit, and compares the regenerated report inventory and bytes with the archived outputs. The two HadCRUT ensemble audit JSON reports retain exact check counts/other fields and validate only the three floating-point error maxima against their original audit bounds; no byte-identity claim is made for those maxima. Do not use Python's `-O` flag.
+
+Verified on Apple Silicon, 27 December 2026: 54 tests passed (49 prior tests and five new checker controls); 26 report files reproduced byte-for-byte and both ensemble audit reports met the original bounds, including all 47,200 previous OLS slope comparisons. The checker controls reject changed/missing/extra result files, source-checksum changes, altered counts/fields, and nonfinite or out-of-bound numerical audit values. Original source files, results, protocols and licenses are unchanged. This is an engineering reproducibility check, not a new climate result or independent peer review. Prepared with automated development assistance.
