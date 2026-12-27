@@ -1,0 +1,110 @@
+[
+  {
+    "region": "global",
+    "start": 1880,
+    "nasa_min_sse_knots": [
+      1975
+    ],
+    "noaa_min_sse_knots": [
+      1975
+    ],
+    "continuous_sign_agreement": 8,
+    "separate_sign_agreement": 8,
+    "nasa_model_sign_agreement": 8,
+    "noaa_model_sign_agreement": 8,
+    "nasa_min_change": "4553423/28734420",
+    "nasa_max_change": "2344717/6433750",
+    "noaa_min_change": "295463580871/2011409400000",
+    "noaa_max_change": "189000423181/540435000000"
+  },
+  {
+    "region": "global",
+    "start": 1950,
+    "nasa_min_sse_knots": [
+      1975
+    ],
+    "noaa_min_sse_knots": [
+      1975
+    ],
+    "continuous_sign_agreement": 8,
+    "separate_sign_agreement": 8,
+    "nasa_model_sign_agreement": 8,
+    "noaa_model_sign_agreement": 8,
+    "nasa_min_change": "1125721/7863800",
+    "nasa_max_change": "36789/177100",
+    "noaa_min_change": "33671751727/235914000000",
+    "noaa_max_change": "363674301/1771000000"
+  },
+  {
+    "region": "north",
+    "start": 1880,
+    "nasa_min_sse_knots": [
+      1985
+    ],
+    "noaa_min_sse_knots": [
+      1985
+    ],
+    "continuous_sign_agreement": 8,
+    "separate_sign_agreement": 8,
+    "nasa_model_sign_agreement": 8,
+    "noaa_model_sign_agreement": 8,
+    "nasa_min_change": "18671/97240",
+    "nasa_max_change": "3219829/6433750",
+    "noaa_min_change": "3785074096919/20114094000000",
+    "noaa_max_change": "84527661163/168885937500"
+  },
+  {
+    "region": "north",
+    "start": 1950,
+    "nasa_min_sse_knots": [
+      1975
+    ],
+    "noaa_min_sse_knots": [
+      1975
+    ],
+    "continuous_sign_agreement": 8,
+    "separate_sign_agreement": 8,
+    "nasa_model_sign_agreement": 8,
+    "noaa_model_sign_agreement": 8,
+    "nasa_min_change": "6737713/23591400",
+    "nasa_max_change": "431939/1062600",
+    "noaa_min_change": "67241630473/235914000000",
+    "noaa_max_change": "4281410879/10626000000"
+  },
+  {
+    "region": "south",
+    "start": 1880,
+    "nasa_min_sse_knots": [
+      1970
+    ],
+    "noaa_min_sse_knots": [
+      1970
+    ],
+    "continuous_sign_agreement": 8,
+    "separate_sign_agreement": 8,
+    "nasa_model_sign_agreement": 8,
+    "noaa_model_sign_agreement": 8,
+    "nasa_min_change": "945734/7618975",
+    "nasa_max_change": "20439099/90072500",
+    "noaa_min_change": "354041497751/3352349000000",
+    "noaa_max_change": "67197275651/337771875000"
+  },
+  {
+    "region": "south",
+    "start": 1950,
+    "nasa_min_sse_knots": [
+      2005
+    ],
+    "noaa_min_sse_knots": [
+      2005
+    ],
+    "continuous_sign_agreement": 7,
+    "separate_sign_agreement": 8,
+    "nasa_model_sign_agreement": 6,
+    "noaa_model_sign_agreement": 7,
+    "nasa_min_change": "-475104/49500025",
+    "nasa_max_change": "1163/32200",
+    "noaa_min_change": "-8588673157/990000500000",
+    "noaa_max_change": "394487371/10626000000"
+  }
+]
