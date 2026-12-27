@@ -138,7 +138,7 @@ def main():
     (args.out/"fits.json").write_text(json.dumps(rows, default=encode, indent=2)+"\n")
     (args.out/"summary.json").write_text(json.dumps(summary, default=encode, indent=2)+"\n")
     with (args.out/"fits.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow({k: f"{float(v):.12f}" if isinstance(v, F) else v for k,v in row.items()})
