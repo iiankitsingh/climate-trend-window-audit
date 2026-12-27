@@ -48,6 +48,21 @@ python figure.py fresh-results fresh-results/climate-trends.svg
 
 Five regression tests passed. Independent validation reproduced 1,460 rebased values, 96 exact rational slope and independent matrix-HAC interval calculations, 702 rolling-window exact slopes and 351 differences. A second full computation reproduced results byte for byte. This is a transparent descriptive data-science research artifact based on publicly available historical climate records, not a new peer-reviewed climate paper. Prepared with automated development assistance.
 
+### Optional strict original-report audit
+
+To verify the complete original fixed report without changing any result files (using the same NumPy requirement as the original independent HAC audit):
+
+```sh
+python audit_strict.py
+python -m unittest -v test_audit_strict.py
+```
+
+The optional checker verifies the exact historical `SOURCES.sha256` and `FROZEN.sha256` manifests and their 13 listed files; exact coverage of 146 annual years, 96 unique preset trend keys and sample sizes/HAC lags, and 351 distinct 30-year region/window rows; all six primary/secondary period contrasts from exact rational OLS slopes; and all fields of the three rolling-window summaries, including sign agreement, ranges, mean/max absolute differences, Pearson correlation and the latest rank. Latest ordinal rank is the count of slopes less than or equal to the latest exact rational slope (ties included); zero is treated as its own sign. Correlation is independently reconstructed with rational centered cross-products and a final floating square root. Summary numeric comparisons use absolute/relative tolerance 1e-12; exact counts/ranks and fixed keys have no tolerance. The unchanged original independent annual, slope and matrix-HAC interval audit runs afterward. Use `--source` and `--out` for a separate exact source checkout and original-format fresh report; no files are overwritten. Run without Python `-O` because the original audit uses assertions.
+
+Thirteen new regression checks use only temporary copies and include duplicate/missing keys, altered sample sizes, incorrect contrasts and rolling summaries, source checksum failures, exact ties/zero signs, and retention of original numerical checks. Both full Linux Python 3.12.16/NumPy 2.3.5 replays reproduced all six frozen result files byte for byte. The original source snapshots, protocol, study, audit and result files remain unchanged. `ARTIFACTS.sha256` remains the historical artifact manifest; the living README has changed as extensions were added. This checks fixed-source report consistency only, not new data, future rates, causal attribution, agency endorsement or peer review.
+
+Independent Apple silicon check (27 December 2026): all 13 new and five original unit tests passed, and the full separate replay with the strict audit and regenerated SVG reproduced the six original result files byte-for-byte. The original source and result files were not rewritten.
+
 ## Follow-up: HadCRUT5 ensemble and infilling sensitivity
 
 [HadCRUT5 5.2.0.0 ensemble trend audit](hadcrut5-ensemble-trend-audit/README.md) checks 47,200 member-window slopes across the two official annual ensembles. The 1996–2025 window ranked first for 200/200 analysis and 182/200 non-infilled members. Six tests passed; the Mac replay matched every result table and chart byte for byte, with roundoff-only differences in two numerical audit maxima. These are descriptive ensemble results, not full uncertainty intervals or independent experimental replicates. Met Office data retain their source OGL v3 attribution.
