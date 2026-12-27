@@ -81,7 +81,7 @@ Independent Apple silicon check (27 December 2026): all 13 new and five original
 
 ## One-command reproducibility check
 
-Run the original analysis and all five follow-up studies in one offline replay, using Python 3.12 and the existing pinned numerical dependencies:
+Run the original analysis and all six follow-up studies in one offline replay, using Python 3.12 and the existing pinned numerical dependencies:
 
 ```sh
 python -m pip install -r hadcrut-estimator-sensitivity/requirements.txt
@@ -90,4 +90,8 @@ python verify_research.py
 
 After the dependencies are installed, the checker needs no network. It uses new temporary output directories, isolates the fixed-name estimator outputs, verifies source checksums, runs each study's unit tests and independent audit, and compares the regenerated report inventory and bytes with the archived outputs. The two HadCRUT ensemble audit JSON reports retain exact check counts/other fields and validate only the three floating-point error maxima against their original audit bounds; no byte-identity claim is made for those maxima. Do not use Python's `-O` flag.
 
-Verified on Apple Silicon, 27 December 2026: 54 tests passed (49 prior tests and five new checker controls); 26 report files reproduced byte-for-byte and both ensemble audit reports met the original bounds, including all 47,200 previous OLS slope comparisons. The checker controls reject changed/missing/extra result files, source-checksum changes, altered counts/fields, and nonfinite or out-of-bound numerical audit values. Original source files, results, protocols and licenses are unchanged. This is an engineering reproducibility check, not a new climate result or independent peer review. Prepared with automated development assistance.
+Original six-study verification on Apple Silicon, 27 December 2026: 54 tests passed (49 prior tests and five new checker controls); 26 report files reproduced byte-for-byte and both ensemble audit reports met the original bounds, including all 47,200 previous OLS slope comparisons. The checker controls reject changed/missing/extra result files, source-checksum changes, altered counts/fields, and nonfinite or out-of-bound numerical audit values. Original source files, results, protocols and licenses are unchanged. This is an engineering reproducibility check, not a new climate result or independent peer review. Prepared with automated development assistance.
+
+## Follow-up: paired trend covariance
+
+[Paired climate-trend covariance audit](paired-trend-covariance/README.md) decomposes the regression-only uncertainty of eight paired NASA/NOAA and regional differences across three periods and five HAC lags. Ignoring estimated cross-series covariance made the counterfactual interval wider in 115/120 combinations and narrower in five. Seven tests, a separate full-design matrix oracle, 144 archived-field checks and two identical replays passed. These are descriptive estimator sensitivity checks, not independent observations, official uncertainty, or causal attribution.

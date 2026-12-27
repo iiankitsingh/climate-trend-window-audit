@@ -1,4 +1,4 @@
-"""Recompute all six archived studies without rewriting the checkout."""
+"""Recompute all seven archived studies without rewriting the checkout."""
 from pathlib import Path
 import hashlib
 import json
@@ -105,7 +105,13 @@ def main():
         run(copied, "audit.py", dest / "member_slopes.csv")
         digest_check(copied, copied / "replay.sha256")
         exact_count += exact_files(source, copied, ["member_slopes.csv", "recent_ranks.csv", "leave_one_out.csv"])
-        print(f"PASS: six studies; {exact_count} byte-identical outputs; two ensemble audit JSON reports meet their original numerical bounds.", flush=True)
+        paired = ROOT / "paired-trend-covariance"
+        paired_out = out / paired.name
+        digest_check(paired, paired / "PROTOCOL.sha256")
+        run(paired, "-m", "unittest", "-v")
+        run(paired, "analyze.py", "--source", ROOT, "--out", paired_out)
+        exact_count += exact_files(paired / "results", paired_out)
+        print(f"PASS: seven studies; {exact_count} byte-identical outputs; two ensemble audit JSON reports meet their original numerical bounds.", flush=True)
 
 
 if __name__ == "__main__":
