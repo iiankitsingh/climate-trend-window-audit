@@ -95,3 +95,7 @@ Original six-study verification on Apple Silicon, 27 December 2026: 54 tests pas
 ## Follow-up: paired trend covariance
 
 [Paired climate-trend covariance audit](paired-trend-covariance/README.md) decomposes the regression-only uncertainty of eight paired NASA/NOAA and regional differences across three periods and five HAC lags. Ignoring estimated cross-series covariance made the counterfactual interval wider in 115/120 combinations and narrower in five. Seven tests, a separate full-design matrix oracle, 144 archived-field checks and two identical replays passed. These are descriptive estimator sensitivity checks, not independent observations, official uncertainty, or causal attribution.
+
+## Follow-up: fixed-knot trend sensitivity
+
+[Fixed-knot descriptive trend audit](fixed-knot-trend-audit/README.md) compares 288 linear and broken-line fits over 96 prespecified historical cases. The global slope change is positive across the fixed grid in both models, but the Southern Hemisphere 1950-start sign depends on the model and knot; six tests and 1,248 exact model-field checks passed. This is descriptive in-sample sensitivity, not breakpoint detection or causal inference.
